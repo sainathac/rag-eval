@@ -1,5 +1,11 @@
 # rag-eval — learning LangSmith evaluation
 
+![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)
+![LangSmith](https://img.shields.io/badge/LangSmith-3178C5)
+![openevals](https://img.shields.io/badge/openevals-4C51BF)
+![tests](https://img.shields.io/badge/tests-17%20passed-brightgreen?logo=pytest&logoColor=white)
+![judge](https://img.shields.io/badge/qwen3%3A4b%20judge-7C3AED)
+
 A hands-on learning project that evaluates the RAG chatbot next door
 (`../rag-based-ai-chatbot`) with **LangChain + LangSmith**. The goal is not just
 scores — it's understanding *what* the metrics mean, *why* each evaluator
