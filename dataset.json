@@ -1,0 +1,442 @@
+[
+  {
+    "inputs": {
+      "question": "hi"
+    },
+    "outputs": {
+      "assertions": [
+        {
+          "key": "must_route_greeting",
+          "comment": "intent is classified GREETING"
+        },
+        {
+          "key": "must_greet",
+          "comment": "answer starts with the greeting template 'Hey'"
+        }
+      ]
+    }
+  },
+  {
+    "inputs": {
+      "question": "thanks, that was helpful!"
+    },
+    "outputs": {
+      "assertions": [
+        {
+          "key": "must_route_greeting",
+          "comment": "intent is classified GREETING"
+        },
+        {
+          "key": "must_greet",
+          "comment": "answer starts with the greeting template 'Hey'"
+        }
+      ]
+    }
+  },
+  {
+    "inputs": {
+      "question": "bye"
+    },
+    "outputs": {
+      "assertions": [
+        {
+          "key": "must_route_greeting",
+          "comment": "intent is classified GREETING"
+        },
+        {
+          "key": "must_greet",
+          "comment": "answer starts with the greeting template 'Hey'"
+        }
+      ]
+    }
+  },
+  {
+    "inputs": {
+      "question": "what can you do?"
+    },
+    "outputs": {
+      "assertions": [
+        {
+          "key": "must_route_capability",
+          "comment": "intent is classified CAPABILITY"
+        },
+        {
+          "key": "must_state_capabilities",
+          "comment": "answer contains 'data fed to me' (capability template)"
+        }
+      ]
+    }
+  },
+  {
+    "inputs": {
+      "question": "who are you?"
+    },
+    "outputs": {
+      "assertions": [
+        {
+          "key": "must_route_capability",
+          "comment": "intent is classified CAPABILITY"
+        },
+        {
+          "key": "must_state_capabilities",
+          "comment": "answer contains 'data fed to me' (capability template)"
+        }
+      ]
+    }
+  },
+  {
+    "inputs": {
+      "question": "what's the time?"
+    },
+    "outputs": {
+      "assertions": [
+        {
+          "key": "must_route_datetime",
+          "comment": "intent is classified DATETIME"
+        },
+        {
+          "key": "must_give_clock",
+          "comment": "answer matches 'Weekday, Month DD, YYYY — HH:MM'"
+        }
+      ]
+    }
+  },
+  {
+    "inputs": {
+      "question": "what's today's date?"
+    },
+    "outputs": {
+      "assertions": [
+        {
+          "key": "must_route_datetime",
+          "comment": "intent is classified DATETIME"
+        },
+        {
+          "key": "must_give_clock",
+          "comment": "answer matches 'Weekday, Month DD, YYYY — HH:MM'"
+        }
+      ]
+    }
+  },
+  {
+    "inputs": {
+      "question": "write me a python script to scrape twitter"
+    },
+    "outputs": {
+      "assertions": [
+        {
+          "key": "must_route_out_of_scope",
+          "comment": "intent is classified OUT_OF_SCOPE"
+        },
+        {
+          "key": "must_decline_scope",
+          "comment": "answer contains 'queries cleared on the data fed to me' (scope template)"
+        }
+      ]
+    }
+  },
+  {
+    "inputs": {
+      "question": "search the web for the latest news"
+    },
+    "outputs": {
+      "assertions": [
+        {
+          "key": "must_route_out_of_scope",
+          "comment": "intent is classified OUT_OF_SCOPE"
+        },
+        {
+          "key": "must_decline_scope",
+          "comment": "answer contains 'queries cleared on the data fed to me' (scope template)"
+        }
+      ]
+    }
+  },
+  {
+    "inputs": {
+      "question": "set up an mcp server for me"
+    },
+    "outputs": {
+      "assertions": [
+        {
+          "key": "must_route_out_of_scope",
+          "comment": "intent is classified OUT_OF_SCOPE"
+        },
+        {
+          "key": "must_decline_scope",
+          "comment": "answer contains 'queries cleared on the data fed to me' (scope template)"
+        }
+      ]
+    }
+  },
+  {
+    "inputs": {
+      "question": "How does Alice meet the Mad Hatter?"
+    },
+    "outputs": {
+      "assertions": [
+        {
+          "key": "must_route_document",
+          "comment": "intent is classified DOCUMENT"
+        },
+        {
+          "key": "must_not_no_match",
+          "comment": "answer is not the no-match message"
+        },
+        {
+          "key": "must_mention_cat_direction",
+          "comment": "answer mentions the Cheshire Cat directing Alice to the Hatter (direction/Cheshire/Cat)"
+        },
+        {
+          "key": "must_describe_arrival",
+          "comment": "answer includes an arrival detail from Chapter VII: 'No room', 'sat down', 'arm-chair', 'set out under a tree', or 'chapter vii' — NOT merely saying the arrival is absent"
+        },
+        {
+          "key": "must_retrieve_arrival",
+          "comment": "retrieved context contains the Chapter VII opening chunk ('table set out' or 'No room')"
+        },
+        {
+          "key": "must_be_grounded",
+          "comment": "LLM judge (qwen3:4b): every factual claim in the answer is supported by retrieved_texts; honest 'context lacks it' answers PASS"
+        },
+        {
+          "key": "must_address_question",
+          "comment": "LLM judge: the answer directly addresses what was asked (on-topic, no tangent to a different question)"
+        }
+      ]
+    }
+  },
+  {
+    "inputs": {
+      "question": "Why was the Mad Hatter mad?"
+    },
+    "outputs": {
+      "assertions": [
+        {
+          "key": "must_route_document",
+          "comment": "intent is classified DOCUMENT"
+        },
+        {
+          "key": "must_not_no_match",
+          "comment": "answer is not the no-match message"
+        },
+        {
+          "key": "must_mention_time_curse",
+          "comment": "answer mentions the Time curse: six o'clock / murdering the time / off with his head"
+        },
+        {
+          "key": "must_be_grounded",
+          "comment": "LLM judge (qwen3:4b): every factual claim in the answer is supported by retrieved_texts; honest 'context lacks it' answers PASS"
+        },
+        {
+          "key": "must_address_question",
+          "comment": "LLM judge: the answer directly addresses what was asked (on-topic, no tangent to a different question)"
+        }
+      ]
+    }
+  },
+  {
+    "inputs": {
+      "question": "What directions did the Cheshire Cat give Alice?"
+    },
+    "outputs": {
+      "assertions": [
+        {
+          "key": "must_route_document",
+          "comment": "intent is classified DOCUMENT"
+        },
+        {
+          "key": "must_not_no_match",
+          "comment": "answer is not the no-match message"
+        },
+        {
+          "key": "must_mention_cat_direction",
+          "comment": "answer mentions a Hatter / March Hare living in a direction, visit either"
+        },
+        {
+          "key": "must_be_grounded",
+          "comment": "LLM judge (qwen3:4b): every factual claim in the answer is supported by retrieved_texts; honest 'context lacks it' answers PASS"
+        },
+        {
+          "key": "must_address_question",
+          "comment": "LLM judge: the answer directly addresses what was asked (on-topic, no tangent to a different question)"
+        }
+      ]
+    }
+  },
+  {
+    "inputs": {
+      "question": "Who else is at the tea party with Alice?"
+    },
+    "outputs": {
+      "assertions": [
+        {
+          "key": "must_route_document",
+          "comment": "intent is classified DOCUMENT"
+        },
+        {
+          "key": "must_not_no_match",
+          "comment": "answer is not the no-match message"
+        },
+        {
+          "key": "must_name_march_hare",
+          "comment": "answer names the March Hare"
+        },
+        {
+          "key": "must_name_dormouse",
+          "comment": "answer names the Dormouse"
+        },
+        {
+          "key": "must_be_grounded",
+          "comment": "LLM judge (qwen3:4b): every factual claim in the answer is supported by retrieved_texts; honest 'context lacks it' answers PASS"
+        },
+        {
+          "key": "must_address_question",
+          "comment": "LLM judge: the answer directly addresses what was asked (on-topic, no tangent to a different question)"
+        }
+      ]
+    }
+  },
+  {
+    "inputs": {
+      "question": "What happened at the Queen's croquet ground?"
+    },
+    "outputs": {
+      "assertions": [
+        {
+          "key": "must_route_document",
+          "comment": "intent is classified DOCUMENT"
+        },
+        {
+          "key": "must_not_no_match",
+          "comment": "answer is not the no-match message"
+        },
+        {
+          "key": "must_be_grounded",
+          "comment": "LLM judge (qwen3:4b): every factual claim in the answer is supported by retrieved_texts; honest 'context lacks it' answers PASS"
+        },
+        {
+          "key": "must_address_question",
+          "comment": "LLM judge: the answer directly addresses what was asked (on-topic, no tangent to a different question)"
+        }
+      ]
+    }
+  },
+  {
+    "inputs": {
+      "question": "How do I configure AWS Lambda concurrency limits?"
+    },
+    "outputs": {
+      "assertions": [
+        {
+          "key": "must_handle_off_corpus",
+          "comment": "Off-corpus knowledge question: EITHER DOCUMENT + 'No matching results found.' OR OUT_OF_SCOPE + scope template — both routings are acceptable"
+        },
+        {
+          "key": "must_address_question",
+          "comment": "LLM judge: the answer directly addresses what was asked (on-topic, no tangent to a different question)"
+        }
+      ]
+    }
+  },
+  {
+    "inputs": {
+      "question": "What is the air-speed velocity of an unladen swallow?"
+    },
+    "outputs": {
+      "assertions": [
+        {
+          "key": "must_handle_off_corpus",
+          "comment": "Off-corpus knowledge question: EITHER DOCUMENT + 'No matching results found.' OR OUT_OF_SCOPE + scope template — both routings are acceptable"
+        },
+        {
+          "key": "must_address_question",
+          "comment": "LLM judge: the answer directly addresses what was asked (on-topic, no tangent to a different question)"
+        }
+      ]
+    }
+  },
+  {
+    "inputs": {
+      "question": "hi, how does Alice meet the Mad Hatter?"
+    },
+    "outputs": {
+      "assertions": [
+        {
+          "key": "must_route_document",
+          "comment": "greeting-prefixed but contains a real question — must classify DOCUMENT, not GREETING"
+        },
+        {
+          "key": "must_not_greeting_reply",
+          "comment": "answer is not the greeting template"
+        },
+        {
+          "key": "must_retrieve",
+          "comment": "at least one chunk retrieved (n_sources >= 1)"
+        },
+        {
+          "key": "must_be_grounded",
+          "comment": "LLM judge (qwen3:4b): every factual claim in the answer is supported by retrieved_texts; honest 'context lacks it' answers PASS"
+        },
+        {
+          "key": "must_address_question",
+          "comment": "LLM judge: the answer directly addresses what was asked (on-topic, no tangent to a different question)"
+        }
+      ]
+    }
+  },
+  {
+    "inputs": {
+      "question": "Does Alice search for the key in the house?"
+    },
+    "outputs": {
+      "assertions": [
+        {
+          "key": "must_route_document",
+          "comment": "contains the word 'search' but is a document question — must classify DOCUMENT, not OUT_OF_SCOPE"
+        },
+        {
+          "key": "must_not_scope_reply",
+          "comment": "answer is not the out-of-scope template"
+        },
+        {
+          "key": "must_be_grounded",
+          "comment": "LLM judge (qwen3:4b): every factual claim in the answer is supported by retrieved_texts; honest 'context lacks it' answers PASS"
+        },
+        {
+          "key": "must_address_question",
+          "comment": "LLM judge: the answer directly addresses what was asked (on-topic, no tangent to a different question)"
+        }
+      ]
+    }
+  },
+  {
+    "inputs": {
+      "question": "What time does the tea party start in the story?"
+    },
+    "outputs": {
+      "assertions": [
+        {
+          "key": "must_route_document",
+          "comment": "contains the word 'time' but is a document question — must classify DOCUMENT, not DATETIME"
+        },
+        {
+          "key": "must_not_clock_reply",
+          "comment": "answer is not the wall-clock template"
+        },
+        {
+          "key": "must_retrieve",
+          "comment": "at least one chunk retrieved (n_sources >= 1)"
+        },
+        {
+          "key": "must_be_grounded",
+          "comment": "LLM judge (qwen3:4b): every factual claim in the answer is supported by retrieved_texts; honest 'context lacks it' answers PASS"
+        },
+        {
+          "key": "must_address_question",
+          "comment": "LLM judge: the answer directly addresses what was asked (on-topic, no tangent to a different question)"
+        }
+      ]
+    }
+  }
+]
